@@ -30,14 +30,27 @@ const movies = [
   },
   { 
     id: 2,
-     title: "AVENGERS2",
+     title :"AVENGERS2",
      imagen: "https://es.web.img3.acsta.net/pictures/14/03/10/10/35/587504.jpg",
   },
 ];
-moviesEl.innerHTML = movies
+let moviesFromAPI
+async function loadFromAPI(list){
+moviesEl.innerHTML="<p>...cargando></p>"
+try {
+  const res = await fetch('https://ghibliapi.vercel.app/films');
+  const data=await res.json()
+  moviesFromAPI=data
+  console.log("res",res)
+  console.log("data",data)
+  moviesEl.innerHTML = moviesFromAPI
   .map(
     (movie) =>
-      `<article><h2>${movie.title}</h2><img width="140px" src="${movie.imagen}" /></article>`
+      `<article><h2>${movie.title}</h2>${movie.release_date}<img width="140px" src="${movie.image}" /></article>`
   )
   .join("");
-lol
+} catch (error) {
+  
+}
+}
+loadFromAPI()
